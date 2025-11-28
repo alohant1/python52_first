@@ -1,19 +1,6 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-  <meta charset="UTF-8">
-  <title>Главное :: Доска объявлений</title>
-</head>
-<body>
+{% extends "layout/basic.html" %}
 
-    <h1>Объявления</h1>
-    <div>
-        <a href="/">Главная</a>
-        {% for rubric in rubrics %}
-            <a href="{{ rubric.pk }}/">{{ rubric.name }}</a>
-        {% endfor %}
-    </div>
-
+{% block content %}
   {% for bb in bbs %}
   <div>
       <h2>{{ bb.title}}</h2>
@@ -24,6 +11,4 @@
       <p>{{ bb.published|date:"d.m.Y H:i:s" }}</p>
   </div>
   {% endfor %}
-
-</body>
-</html>
+{% endblock %}
